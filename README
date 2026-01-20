@@ -1,0 +1,13 @@
+Jan 20th 2026 -- 
+At this stage we can play simple games.
+-Shows legal/available moves when piece selected. 
+-Take over works fine. 
+-----------
+Next additions I'm working on:
+- Check detection
+- Pawn promotion
+- List of moves displayed in the corner? 
+--------------
+Distant Future:
+- Froggy Sprites as per Alexia and Caterina's request.
+- 10X10 board with 1(one) jjk's Sukuna for each team. NO MARORAGA.
