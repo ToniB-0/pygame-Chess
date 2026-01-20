@@ -1,0 +1,18 @@
+BOARD_SIZE = 8
+SQUARE_SIZE = 80
+WINDOW_SIZE = BOARD_SIZE * SQUARE_SIZE
+
+FPS = 60
+
+LIGHT_SQUARE = (234, 210, 180)
+DARK_SQUARE = (181, 136, 99)
+
+HIGHLIGHT_MOVE = (154, 205, 50)
+HIGHLIGHT_SELECTED = (100, 149, 237)
+
+WHITE = (245, 245, 245)
+BLACK = (20, 20, 20)
+GRAY = (120, 120, 120)
+
+FILES = ["a", "b", "c", "d", "e", "f", "g", "h"]
+RANKS = ["1", "2", "3", "4", "5", "6", "7", "8"]
