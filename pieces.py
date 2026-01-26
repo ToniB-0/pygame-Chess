@@ -1,72 +1,72 @@
 class Piece:
-    def __init__(self, name, color):
+    def __init__(self, name, color, label):
         self.name = name
-        self.color = color  # "W" or "B"
+        self.color = color
+        self.label = label
 
-    def enemy(self):
-        return "B" if self.color == "W" else "W"
-
-    def get_moves(self, board, row, col):
+    def get_moves(self, board, r, c):
         return []
 
 
 class Pawn(Piece):
-    def get_moves(self, board, row, col):
+    def get_moves(self, board, r, c):
         moves = []
-        direction = -1 if self.color == "W" else 1
-        start_row = 6 if self.color == "W" else 1
+        d = -1 if self.color == "W" else 1
+        start = 6 if self.color == "W" else 1
 
-        if board.is_empty(row + direction, col):
-            moves.append((row + direction, col))
-            if row == start_row and board.is_empty(row + 2 * direction, col):
-                moves.append((row + 2 * direction, col))
+        if board.is_empty(r + d, c):
+            moves.append((r + d, c))
+            if r == start and board.is_empty(r + 2 * d, c):
+                moves.append((r + 2 * d, c))
 
         for dc in (-1, 1):
-            r, c = row + direction, col + dc
-            if board.in_bounds(r, c) and board.has_enemy(r, c, self.color):
-                moves.append((r, c))
-
+            rr, cc = r + d, c + dc
+            if board.in_bounds(rr, cc) and board.has_enemy(rr, cc, self.color):
+                moves.append((rr, cc))
         return moves
 
 
 class Rook(Piece):
-    def get_moves(self, board, row, col):
-        return board.slide_moves(row, col, self.color,
-                                 [(1,0),(-1,0),(0,1),(0,-1)])
+    def get_moves(self, board, r, c):
+        return board.slide(r, c, self.color,
+                           [(1, 0), (-1, 0), (0, 1), (0, -1)])
 
 
 class Bishop(Piece):
-    def get_moves(self, board, row, col):
-        return board.slide_moves(row, col, self.color,
-                                 [(1,1),(1,-1),(-1,1),(-1,-1)])
+    def get_moves(self, board, r, c):
+        return board.slide(r, c, self.color,
+                           [(1, 1), (1, -1), (-1, 1), (-1, -1)])
 
 
 class Queen(Piece):
-    def get_moves(self, board, row, col):
-        return board.slide_moves(row, col, self.color,
-                                 [(1,0),(-1,0),(0,1),(0,-1),
-                                  (1,1),(1,-1),(-1,1),(-1,-1)])
+    def get_moves(self, board, r, c):
+        return board.slide(
+            r, c, self.color,
+            [(1, 0), (-1, 0), (0, 1), (0, -1),
+             (1, 1), (1, -1), (-1, 1), (-1, -1)]
+        )
 
 
 class Knight(Piece):
-    def get_moves(self, board, row, col):
+    def get_moves(self, board, r, c):
         moves = []
-        jumps = [(2,1),(2,-1),(-2,1),(-2,-1),(1,2),(1,-2),(-1,2),(-1,-2)]
-        for dr, dc in jumps:
-            r, c = row + dr, col + dc
-            if board.in_bounds(r, c) and not board.has_friendly(r, c, self.color):
-                moves.append((r, c))
+        for dr, dc in [
+            (2, 1), (2, -1), (-2, 1), (-2, -1),
+            (1, 2), (1, -2), (-1, 2), (-1, -2)
+        ]:
+            rr, cc = r + dr, c + dc
+            if board.in_bounds(rr, cc) and not board.has_friendly(rr, cc, self.color):
+                moves.append((rr, cc))
         return moves
 
 
 class King(Piece):
-    def get_moves(self, board, row, col):
+    def get_moves(self, board, r, c):
         moves = []
-        for dr in (-1,0,1):
-            for dc in (-1,0,1):
-                if dr == dc == 0:
-                    continue
-                r, c = row + dr, col + dc
-                if board.in_bounds(r, c) and not board.has_friendly(r, c, self.color):
-                    moves.append((r, c))
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                if dr or dc:
+                    rr, cc = r + dr, c + dc
+                    if board.in_bounds(rr, cc) and not board.has_friendly(rr, cc, self.color):
+                        moves.append((rr, cc))
         return moves
