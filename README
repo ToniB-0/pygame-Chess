@@ -1,3 +1,17 @@
+
+-What the project is, and what it does.
+Kids like chess... Kids like cute frogs... Make chess with cute froggies.
+
+At this point game runs as chess. Only able to play locally.
+
+-How to clone and run it.
+just put it all in a repo and run  "python main.py"
+Needs to have Python 3 installed.
+
+Jan 26th 2026 --
+Done with basic chess. 
+
+
 Jan 24th 2026 --
 Game functions seems alright. Everything works within the rules.
 Having troubles with sprites. Won't load for some reason... 
@@ -10,9 +24,8 @@ At this stage we can play simple games.
 -Take over works fine. 
 -----------
 Next additions I'm working on:
-- Check detection
-- Pawn promotion
-- List of moves displayed in the corner? 
+- animations for capture and movement...maybe.
+- Change design for froggyes
 --------------
 Distant Future:
 - Froggy Sprites as per Alexia and Caterina's request.
